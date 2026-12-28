@@ -5,7 +5,7 @@ const { app, server } = require('../index');
 afterAll(() => server.close());
 
 describe('Taskflow API', () => {
-    it('POST /add-task should create a resource', async () => {
+    it('POST /add-task should create a task', async () => {
 
         const newTask = {
             title: 'testing',
@@ -22,7 +22,7 @@ describe('Taskflow API', () => {
 
         expect(res.body.some(r => r.title === newTask.title)).toBe(true);
     });
-        it('POST /add-task should fail to create a reasource due to a task with the same name and description', async () => {
+        it('POST /add-task should fail to create a task due to a task with the same name and description', async () => {
   
         const newTask = {
             title: 'Complete DevOps Assignment',
@@ -38,7 +38,7 @@ describe('Taskflow API', () => {
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Task with the same title or description already exists.");
     });
-        it('POST /add-task should fail to create a reasource due to a task with the same name and description', async () => {
+        it('POST /add-task should fail to create a task due to a task with the same name and description', async () => {
   
         const newTask = {
             title: 'Complete DevOps Assignment 1',
