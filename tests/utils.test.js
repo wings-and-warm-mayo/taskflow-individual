@@ -61,4 +61,26 @@ describe('Unit Tests for Utils', () => {
     expect(response.message).toEqual("Deadline cannot be earlier than today's date.");
     expect(fs.writeFile).not.toHaveBeenCalled();
 });
+
+it('addTask returns 500 when saving the file fails', async () => {
+    fs.readFile.mockResolvedValueOnce('[]');                    
+    fs.writeFile.mockRejectedValueOnce(new Error('error in writing file'));
+
+    const req = {
+        body: {
+            title: 'testing',
+            description: 'This is the testing task',
+            category: 'Personal',
+            priority: 'Low',
+            status: 'Pending',
+            deadline: '2099-12-31' 
+        }
+    };
+    const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
+
+    await addTask(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({ message: 'error in writing file' });
+});
 });
