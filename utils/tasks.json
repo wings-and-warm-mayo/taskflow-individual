@@ -52,5 +52,14 @@
     "status": "Pending",
     "deadline": "2026-11-12",
     "id": "1762750000000007"
+  },
+  {
+    "id": "1798475720731345",
+    "title": "Playwright Testing Task",
+    "description": "Testing task creation",
+    "category": "Personal",
+    "priority": "Low",
+    "status": "Pending",
+    "deadline": "2099-12-31"
   }
 ]
