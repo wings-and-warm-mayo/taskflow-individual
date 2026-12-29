@@ -73,7 +73,7 @@ describe('Taskflow API', () => {
         expect(res.status).toBe(400);
     });
 
-    it('API5 POST /add-task should accept a deadline of today', async () => {
+    it('API5 POST /add-task  accepts today as a  deadline', async () => {
 
         const newTask = {
             title: 'today ' + Date.now(),
